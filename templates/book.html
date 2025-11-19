@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book a Room - Sunshine Luxury Hotel</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+  <nav class="nav-top">
+    <div class="nav-inner">
+      <a href="/" class="brand">Sunshine Luxury Hotel</a>
+    </div>
+  </nav>
+
+  <div class="form-card">
+    <h2>Confirm Your Booking</h2>
+    <form method="POST">
+      <div class="form-grid">
+        <label>Name:</label>
+        <input type="text" name="name" required>
+
+        <label>Room Type:</label>
+        <select name="room_type" required>
+          {% for room in room_options %}
+          <option value="{{ room[0] }}" {% if room_selected == room[0] %}selected{% endif %}>{{ room[0] }}</option>
+          {% endfor %}
+        </select>
+
+        <label>Nights:</label>
+        <input type="number" name="nights" min="1" required>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn-primary">Confirm Booking</button>
+        <a href="/" class="btn-outline">Cancel</a>
+      </div>
+    </form>
+  </div>
+
+</body>
+</html>

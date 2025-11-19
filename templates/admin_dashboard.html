@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - Sunshine Luxury Hotel</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+  <nav class="nav-top">
+    <div class="nav-inner">
+      <a href="#" class="brand">Admin Dashboard</a>
+      <div class="nav-actions">
+        <a href="/logout" class="btn-outline">Logout</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="dashboard">
+    <h2>Welcome, Admin</h2>
+
+    <div class="stats">
+      <div class="stat-box">Total Bookings: {{ total_bookings }}</div>
+      <div class="stat-box">Total Revenue: ₹{{ total_revenue }}</div>
+    </div>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Room Type</th>
+            <th>Nights</th>
+            <th>Total</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for booking in bookings %}
+          <tr>
+            <td>{{ booking[0] }}</td>
+            <td>{{ booking[1] }}</td>
+            <td>{{ booking[2] }}</td>
+            <td>{{ booking[3] }}</td>
+            <td>₹{{ booking[4] }}</td>
+            <td class="action-links">
+              <a href="/edit/{{ booking[0] }}">Edit</a> |
+              <form action="/delete/{{ booking[0] }}" method="POST" style="display:inline;">
+                <button type="submit" class="delete-btn">Delete</button>
+              </form>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</body>
+</html>
+

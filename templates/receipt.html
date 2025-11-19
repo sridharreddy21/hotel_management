@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Booking Confirmed - Sunshine Luxury Hotel</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+  <div class="receipt-card">
+    <h2>Booking Confirmed 🎉</h2>
+    <div class="receipt-grid">
+      <p><strong>Name:</strong></p> <p>{{ name }}</p>
+      <p><strong>Room Type:</strong></p> <p>{{ room_type }}</p>
+      <p><strong>Nights:</strong></p> <p>{{ nights }}</p>
+      <p><strong>Total:</strong></p> <p>₹{{ total }}</p>
+    </div>
+    <a href="/" class="btn-primary">Back to Home</a>
+  </div>
+
+</body>
+</html>
+
+

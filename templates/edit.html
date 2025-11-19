@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Edit Booking - Sunshine Hotel</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+  <nav class="nav-top">
+    <div class="container nav-inner">
+      <a class="brand" href="/">Sunshine Hotel</a>
+      <div class="nav-actions">
+        <a class="btn-outline" href="/admin">Dashboard</a>
+        <a class="btn-ghost" href="/logout">Logout</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container section">
+    <div class="form-card">
+      <h2>Edit Booking #{{ booking[0] }}</h2>
+      <form method="POST" class="form-grid">
+        <label>
+          Name
+          <input name="name" type="text" required value="{{ booking[1] }}">
+        </label>
+
+        <label>
+          Room Type
+          <select name="room_type" required>
+            {% for rt in room_types %}
+              <option value="{{ rt }}" {% if rt == booking[2] %}selected{% endif %}>{{ rt }}</option>
+            {% endfor %}
+          </select>
+        </label>
+
+        <label>
+          Nights
+          <input name="nights" type="number" min="1" required value="{{ booking[3] }}">
+        </label>
+
+        <div class="form-actions">
+          <button class="btn-primary-lg" type="submit">Save Changes</button>
+          <a class="btn-secondary" href="/dashboard">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </main>
+</body>
+</html>

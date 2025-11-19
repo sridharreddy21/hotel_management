@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sunshine Luxury Hotel</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="nav-top">
+    <div class="nav-inner">
+      <a href="/" class="brand">Sunshine Luxury Hotel</a>
+      <div class="nav-actions">
+        <a href="/admin" class="btn-nav">Admin Login</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="overlay"></div>
+    <div class="hero-content">
+      <h1>Experience Luxury Like Never Before</h1>
+      <p>Book your stay at our world-class suites with premium comfort and golden service.</p>
+      <div class="hero-btns">
+        <a href="#rooms" class="btn-primary">Explore Rooms</a>
+        <a href="/book" class="btn-outline">Book Now</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Available Rooms -->
+  <section id="rooms" class="section">
+    <h2 class="section-title">Available Rooms</h2>
+    <div class="cards-grid">
+      {% for room in rooms %}
+      <div class="card">
+        <div class="card-media">
+          <img src="{{ room[3] }}" alt="{{ room[0] }}">
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">{{ room[0] }}</h3>
+          <p class="muted">₹{{ room[1] }} per night</p>
+          <a href="/book?room={{ room[0] }}" class="btn-primary card-btn">Book Now</a>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>© 2025 Sunshine Luxury Hotel | Designed by Revanth</p>
+  </footer>
+
+</body>
+</html>
+

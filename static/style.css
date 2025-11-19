@@ -1,0 +1,369 @@
+/* 🌟 Sunshine Luxury Hotel — Gold & Black Theme */
+
+:root {
+  --gold: #ffcc00;
+  --gold-light: #ffe26f;
+  --black: #0a0a0a;
+  --dark-gray: #1a1a1a;
+  --white: #fff;
+  --gray: #aaa;
+  --radius: 12px;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  --transition: all 0.3s ease;
+}
+
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background: var(--black);
+  color: var(--white);
+  overflow-x: hidden;
+}
+
+/* NAVBAR */
+.nav-top {
+  background: linear-gradient(90deg, #000000, #1c1c1c);
+  color: var(--white);
+  box-shadow: var(--shadow);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.nav-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 15px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.brand {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--gold);
+  text-decoration: none;
+  transition: var(--transition);
+}
+.brand:hover {
+  transform: scale(1.05);
+}
+.nav-actions a {
+  color: var(--gold);
+  text-decoration: none;
+  border: 1px solid var(--gold);
+  border-radius: var(--radius);
+  padding: 8px 16px;
+  transition: var(--transition);
+}
+.nav-actions a:hover {
+  background: var(--gold);
+  color: var(--black);
+  box-shadow: 0 0 10px var(--gold);
+}
+
+/* HERO SECTION */
+.hero {
+  position: relative;
+  background: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2000&q=80') center/cover no-repeat;
+  height: 80vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: var(--white);
+  overflow: hidden;
+}
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(3px);
+}
+.hero-content {
+  position: relative;
+  z-index: 2;
+  animation: fadeUp 1s ease;
+  max-width: 700px;
+}
+.hero-content h1 {
+  font-size: 2.8rem;
+  color: var(--gold-light);
+  margin-bottom: 10px;
+  animation: slideIn 1s ease;
+}
+.hero-content p {
+  color: #ddd;
+  font-size: 1.1rem;
+  margin-bottom: 25px;
+}
+.hero-btns {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+/* BUTTONS */
+.btn-primary, .btn-outline {
+  display: inline-block;
+  padding: 12px 26px;
+  font-weight: 600;
+  border-radius: 50px;
+  text-decoration: none;
+  transition: var(--transition);
+}
+.btn-primary {
+  background: linear-gradient(90deg, var(--gold), var(--gold-light));
+  color: var(--black);
+  box-shadow: 0 5px 20px rgba(255, 204, 0, 0.4);
+}
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(255, 204, 0, 0.6);
+}
+.btn-outline {
+  border: 2px solid var(--gold);
+  color: var(--gold);
+}
+.btn-outline:hover {
+  background: var(--gold);
+  color: var(--black);
+}
+
+/* ROOM CARDS */
+.section {
+  padding: 3rem 0;
+  background: var(--dark-gray);
+}
+.section-title {
+  text-align: center;
+  font-size: 2rem;
+  color: var(--gold);
+  margin-bottom: 2rem;
+  letter-spacing: 1px;
+}
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  width: 90%;
+  max-width: 1100px;
+  margin: auto;
+}
+.card {
+  background: #111;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: var(--transition);
+}
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 25px rgba(255, 204, 0, 0.25);
+}
+.card-media img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  transition: var(--transition);
+}
+.card:hover .card-media img {
+  transform: scale(1.05);
+}
+.card-body {
+  padding: 1.3rem;
+  text-align: center;
+}
+.card-title {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--gold);
+}
+.muted {
+  color: var(--gray);
+  font-size: 0.9rem;
+  margin-bottom: 10px;
+}
+.card-btn {
+  display: inline-block;
+  background: linear-gradient(90deg, var(--gold), var(--gold-light));
+  color: var(--black);
+  padding: 10px 22px;
+  border-radius: 25px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: var(--transition);
+}
+.card-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 15px var(--gold);
+}
+
+/* FORM & LOGIN */
+.form-card, .login-card {
+  background: #111;
+  max-width: 500px;
+  margin: 3rem auto;
+  padding: 2.5rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  animation: fadeUp 1s ease;
+}
+.form-card h2, .login-card h2 {
+  color: var(--gold-light);
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+.form-grid {
+  display: grid;
+  gap: 1.2rem;
+}
+.form-grid label {
+  font-weight: 600;
+  color: var(--gold-light);
+}
+.form-grid input, .form-grid select {
+  padding: 12px;
+  border-radius: var(--radius);
+  border: 1px solid #333;
+  background: #1a1a1a;
+  color: var(--white);
+  transition: var(--transition);
+}
+.form-grid input:focus, .form-grid select:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(255, 204, 0, 0.2);
+  outline: none;
+}
+.form-actions {
+  text-align: center;
+  margin-top: 1.5rem;
+}
+
+/* ADMIN DASHBOARD */
+.dashboard {
+  background: #111;
+  max-width: 1100px;
+  margin: 2rem auto;
+  padding: 2rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.dashboard h2 {
+  text-align: center;
+  color: var(--gold);
+  margin-bottom: 1.5rem;
+}
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: space-around;
+  margin-bottom: 2rem;
+}
+.stat-box {
+  flex: 1;
+  min-width: 200px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  color: var(--black);
+  border-radius: var(--radius);
+  text-align: center;
+  padding: 1.2rem;
+  font-weight: 600;
+  box-shadow: 0 5px 20px rgba(255, 204, 0, 0.4);
+  transition: var(--transition);
+}
+.stat-box:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(255, 204, 0, 0.6);
+}
+.table-wrapper {
+  overflow-x: auto;
+  border-radius: var(--radius);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #1a1a1a;
+  color: var(--white);
+}
+th, td {
+  padding: 12px;
+  text-align: center;
+}
+th {
+  background: var(--gold);
+  color: var(--black);
+}
+tr:hover {
+  background: rgba(255, 204, 0, 0.08);
+}
+.action-links a, .delete-btn {
+  color: var(--gold);
+  font-weight: 600;
+  text-decoration: none;
+  transition: var(--transition);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+.action-links a:hover, .delete-btn:hover {
+  text-shadow: 0 0 5px var(--gold);
+}
+
+/* RECEIPT */
+.receipt-card {
+  background: #111;
+  max-width: 550px;
+  margin: 3rem auto;
+  padding: 2rem;
+  border-radius: var(--radius);
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+.receipt-card h2 {
+  color: var(--gold-light);
+  margin-bottom: 1.2rem;
+}
+.text-success {
+  color: var(--gold);
+  font-weight: 600;
+}
+
+/* FOOTER */
+.footer {
+  background: #000;
+  color: var(--gray);
+  text-align: center;
+  padding: 1.5rem;
+  margin-top: 3rem;
+  font-size: 0.9rem;
+}
+.footer p {
+  color: var(--gold-light);
+}
+
+/* ANIMATIONS */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-40px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* --- Room Image Hover Effect --- */
+.card-media img {
+  transition: all 0.4s ease;
+  filter: brightness(0.95);
+}
+.card:hover .card-media img {
+  transform: scale(1.05);
+  filter: brightness(1.1) drop-shadow(0 0 6px rgba(255, 204, 0, 0.4));
+}
